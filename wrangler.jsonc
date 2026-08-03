@@ -1,0 +1,6 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ameer-brader-rumput",
+  "compatibility_date": "2026-08-03",
+  "pages_build_output_dir": "."
+}
