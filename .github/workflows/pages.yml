@@ -2,7 +2,7 @@ name: Deploy GitHub Pages Preview
 
 on:
   push:
-    branches: [main]
+    branches: [main, gh-pages]
   workflow_dispatch:
 
 permissions:
@@ -21,13 +21,15 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v6
+      - name: Checkout preview branch
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
 
       - name: Prepare static preview
         run: |
           mkdir -p _site
-          cp index.html _site/index.html
+          cp index.html styles.css app.js _site/
           cp index.html _site/404.html
           touch _site/.nojekyll
 
